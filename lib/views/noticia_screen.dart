@@ -14,7 +14,7 @@ class NoticiaScreen extends StatefulWidget {
 
 class NoticiaScreenState extends State<NoticiaScreen> {
   final ScrollController _scrollController = ScrollController();
-  final NoticiaService _noticiaService = NoticiaService(NoticiaRepository());
+  final NoticiaService _noticiaService = NoticiaService(NoticiaRepositoryFake());
   
   final List<Noticia> _noticias = [];
   bool _estaCargando = false;

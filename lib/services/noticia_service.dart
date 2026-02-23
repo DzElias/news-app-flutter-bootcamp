@@ -5,6 +5,7 @@ import 'package:news_app_bootcamp/domain/noticia.dart';
 class NoticiaService {
 
   final NoticiaRepository _noticiaRepository;
+  
 
   NoticiaService(this._noticiaRepository);
   
