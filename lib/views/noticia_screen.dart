@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:news_app_bootcamp/constants.dart';
-import 'package:news_app_bootcamp/data/noticia_repository.dart';
 import 'package:news_app_bootcamp/domain/noticia.dart';
 import 'package:news_app_bootcamp/services/noticia_service.dart'; 
 
 class NoticiaScreen extends StatefulWidget {
-  const NoticiaScreen({super.key});
+  const NoticiaScreen({super.key, required this.noticiaService});
+  final NoticiaService noticiaService;
 
   @override
   NoticiaScreenState createState() => NoticiaScreenState();
@@ -14,7 +14,7 @@ class NoticiaScreen extends StatefulWidget {
 
 class NoticiaScreenState extends State<NoticiaScreen> {
   final ScrollController _scrollController = ScrollController();
-  final NoticiaService _noticiaService = NoticiaService(NoticiaRepositoryFake());
+  late NoticiaService _noticiaService;
   
   final List<Noticia> _noticias = [];
   bool _estaCargando = false;
@@ -24,6 +24,7 @@ class NoticiaScreenState extends State<NoticiaScreen> {
   @override
   void initState() {
     super.initState();
+    _noticiaService = widget.noticiaService;
     _cargarNoticias();
 
     _scrollController.addListener(() {
