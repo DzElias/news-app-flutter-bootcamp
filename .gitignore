@@ -7,6 +7,9 @@
 .buildlog/
 .history
 
+# environment variables file
+.env
+
 
 
 # Flutter repo-specific
