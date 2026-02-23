@@ -6,13 +6,13 @@ import 'package:news_app_bootcamp/domain/noticia.dart';
 import 'package:news_app_bootcamp/services/noticia_service.dart'; 
 
 class NoticiaScreen extends StatefulWidget {
-  const NoticiaScreen({Key? key}) : super(key: key);
+  const NoticiaScreen({super.key});
 
   @override
-  _NoticiaScreenState createState() => _NoticiaScreenState();
+  NoticiaScreenState createState() => NoticiaScreenState();
 }
 
-class _NoticiaScreenState extends State<NoticiaScreen> {
+class NoticiaScreenState extends State<NoticiaScreen> {
   final ScrollController _scrollController = ScrollController();
   final NoticiaService _noticiaService = NoticiaService(NoticiaRepository());
   
@@ -63,7 +63,7 @@ class _NoticiaScreenState extends State<NoticiaScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(Constants.tituloApp),
+        title: const Text(Constants.tituloApp),
       ),
       body: _construirCuerpo(),
     );
@@ -73,12 +73,12 @@ class _NoticiaScreenState extends State<NoticiaScreen> {
 
     // 1. Estado de carga inicial (lista vacía y cargando)
     if (_noticias.isEmpty && _estaCargando) {
-      return Center(
+      return const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const CircularProgressIndicator(),
-            const SizedBox(height: 16),
+            CircularProgressIndicator(),
+            SizedBox(height: 16),
             Text(Constants.mensajeCargando),
           ],
         ),
@@ -92,7 +92,7 @@ class _NoticiaScreenState extends State<NoticiaScreen> {
 
     // 3. Estado de lista vacía
     if (_noticias.isEmpty) {
-      return Center(child: Text(Constants.listaVacia));
+      return const Center(child: Text(Constants.listaVacia));
     }
 
     // 4. Lista con datos
