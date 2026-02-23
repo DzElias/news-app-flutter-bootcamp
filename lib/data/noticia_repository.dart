@@ -50,7 +50,7 @@ class NoticiaRepositoryDio implements NoticiaRepository {
 
       if (response.statusCode == 200) {
         List<dynamic> data = response.data;
-        return data.map((json) => NoticiaModel.fromJson(json)).toList();
+        return data.map((json) => NoticiaModel.fromJson(json).toEntity()).toList();
       } else {
         throw Exception('Error al obtener noticias: ${response.statusCode}');
       }

@@ -1,31 +1,29 @@
 import 'package:news_app_bootcamp/domain/noticia.dart';
 
-class NoticiaModel implements Noticia {
-  @override
-  final String descripcion;
+class NoticiaModel {
+  final String title;
+  final String description;
+  final String sourceName;
+  final String date;
 
-  @override
-  final String fuente;
-
-  @override
-  final String titulo;
-
-  @override
-  final DateTime publicadaEl;
-
-  NoticiaModel({
-    required this.descripcion,
-    required this.fuente,
-    required this.titulo,
-    required this.publicadaEl,
-  });
+  NoticiaModel({ required this.title, required this.description, required this.sourceName, required this.date});
 
   factory NoticiaModel.fromJson(Map<String, dynamic> json) {
     return NoticiaModel(
-      descripcion: json['description'] ?? '',
-      fuente: json['source']['name'] ?? '',
-      titulo: json['title'] ?? '',
-      publicadaEl: DateTime.parse(json['publishedAt'] ?? DateTime.now().toIso8601String()),
+      title: json['title'] ?? '',
+      description: json['description'] ?? '',
+      sourceName: json['source']['name'] ?? '',
+      date: json['publishedAt'] ?? '',
+    );
+  }
+
+  // MÉTODO CLAVE: Transforma el modelo sucio de la API en la entidad limpia
+  Noticia toEntity() {
+    return Noticia(
+      titulo: title,
+      descripcion: description,
+      fuente: sourceName,
+      publicadaEl: DateTime.tryParse(date) ?? DateTime.now(),
     );
   }
 }
