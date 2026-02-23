@@ -70,7 +70,7 @@ class _NoticiaScreenState extends State<NoticiaScreen> {
   }
 
   Widget _construirCuerpo() {
-    
+
     // 1. Estado de carga inicial (lista vacía y cargando)
     if (_noticias.isEmpty && _estaCargando) {
       return Center(
@@ -111,26 +111,9 @@ class _NoticiaScreenState extends State<NoticiaScreen> {
         final noticia = _noticias[index];
         
         // Uso de Constants.formatoFecha
-        final fechaFormateada = DateFormat(Constants.formatoFecha)
-            .format(noticia.publicadaEl);
+        
 
-        return Card(
-          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          child: ListTile(
-            title: Text(noticia.titulo, style: const TextStyle(fontWeight: FontWeight.bold)),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(noticia.descripcion),
-                const SizedBox(height: 5),
-                Text(fechaFormateada, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-              ],
-            ),
-            trailing: Chip(
-              label: Text(noticia.fuente, style: const TextStyle(fontSize: 10)),
-            ),
-          ),
-        );
+        return CardNoticia(noticia: noticia);
       },
     );
   }
@@ -139,5 +122,54 @@ class _NoticiaScreenState extends State<NoticiaScreen> {
   void dispose() {
     _scrollController.dispose();
     super.dispose();
+  }
+}
+
+class CardNoticia extends StatelessWidget {
+  const CardNoticia({super.key, 
+    required this.noticia,
+  });
+
+  final Noticia noticia;
+  String get fechaFormateada => DateFormat(Constants.formatoFecha)
+            .format(noticia.publicadaEl);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(10.0),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(noticia.titulo, style: const TextStyle(fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 5),
+                  Text(noticia.descripcion),
+                  const SizedBox(height: 5),
+                  Text(noticia.fuente, style: const TextStyle(fontStyle: FontStyle.italic)),
+                  const SizedBox(height: 5),
+                  Text("${Constants.mensajeFecha}: $fechaFormateada", style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                  
+                  ],
+                ),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: Colors.blueGrey,
+                ),
+                width: 100,
+                height: 100,
+                child: const Icon(Icons.image, color: Colors.white),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

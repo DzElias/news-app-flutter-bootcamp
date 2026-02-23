@@ -5,4 +5,5 @@ class Constants {
   static const String listaVacia = 'No hay noticias disponibles';
   static const String mensajeError = 'Error al cargar noticias';
   static const String formatoFecha = 'dd/MM/yyyy HH:mm';
+  static const String mensajeFecha = 'Fecha de publicación: ';
 }
